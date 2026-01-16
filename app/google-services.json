@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "1064587086900",
+    "project_id": "bousaisouko-c7677",
+    "storage_bucket": "bousaisouko-c7677.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1064587086900:android:856c99e6bf9698e395ce61",
+        "android_client_info": {
+          "package_name": "Bousai.Souko"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDRn0kEQJkatklYyTETGuF4DoDxcW19sE4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1064587086900:android:9a3af704869a19c395ce61",
+        "android_client_info": {
+          "package_name": "com.shs.it.bousaisouko"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDRn0kEQJkatklYyTETGuF4DoDxcW19sE4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
