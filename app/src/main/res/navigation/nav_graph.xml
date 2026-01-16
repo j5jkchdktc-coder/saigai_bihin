@@ -5,8 +5,19 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/findPlaceFlagment"> <fragment
     android:id="@+id/findPlaceFlagment"
-    android:name="com.shs.it.bousaisouko.FindPlaceFlagment"
-    android:label="FindPlaceFlagment"
-    tools:layout="@layout/findplaceflagment" />
+    android:name="com.shs.it.bousaisouko.FindPlaceFragment"
+    android:label="検索画面"
+    tools:layout="@layout/findplaceflagment" >
+
+    <action
+        android:id="@+id/action_findPlace_to_addPlace"
+        app:destination="@id/addPlaceFragment" />
+</fragment>
+
+    <fragment
+        android:id="@+id/addPlaceFragment"
+        android:name="com.shs.it.bousaisouko.AddPlaceFragment"
+        android:label="追加画面"
+        tools:layout="@layout/addplacefragment" />
 
 </navigation>

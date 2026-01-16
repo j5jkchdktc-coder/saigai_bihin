@@ -9,14 +9,14 @@ import android.widget.Button;
 import android.widget.EditText;
 
 import androidx.fragment.app.Fragment;
+import androidx.navigation.fragment.NavHostFragment;
 
 
-
-public class FindPlaceFlagment extends Fragment {
-    public FindPlaceFlagment() {}
+public class FindPlaceFragment extends Fragment {
+    public FindPlaceFragment() {}
 
     EditText inputPlace;
-    Button currectPlace;
+    Button currectPlace, addPlace;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -28,12 +28,18 @@ public class FindPlaceFlagment extends Fragment {
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        inputPlace = view.findViewById(R.id.inputPlace);
-        currectPlace = view.findViewById(R.id.correctPlace);
+        inputPlace = view.findViewById(R.id.addPlaceName);
+        currectPlace = view.findViewById(R.id.submitPlace);
+        addPlace = view.findViewById(R.id.addPlace);
 
         currectPlace.setOnClickListener(v -> {;
             String place = inputPlace.getText().toString();
             Log.d("FindPlaceFlagment", "Input place: " + place);
+        });
+
+        addPlace.setOnClickListener(v -> {
+            NavHostFragment.findNavController(this)
+                    .navigate(R.id.action_findPlace_to_addPlace);
         });
     }
 }
