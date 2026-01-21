@@ -64,7 +64,7 @@ public class itemlistAdapter extends RecyclerView.Adapter<itemlistAdapter.ItemVi
             super(itemView);
             itemName = itemView.findViewById(R.id.itemName);
             itemCount = itemView.findViewById(R.id.itemCount);
-            editButton = itemView.findViewById(R.id.editButton); // 追加
+            editButton = itemView.findViewById(R.id.editButton);
         }
     }
 }

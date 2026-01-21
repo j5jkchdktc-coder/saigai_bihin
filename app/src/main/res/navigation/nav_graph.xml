@@ -26,6 +26,19 @@
         android:id="@+id/itemlistflagment"
         android:name="com.shs.it.bousaisouko.itemlistflagment"
         android:label="一覧画面"
-        tools:layout="@layout/itemlistflagment" />
+        tools:layout="@layout/itemlistflagment" >
+
+        <action
+            android:id="@+id/action_itemlistflagment_to_edititemfragment"
+            app:destination="@id/edititemfragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/edititemfragment"
+        android:name="com.shs.it.bousaisouko.EditItemFragment"
+        android:label="編集画面"
+        tools:layout="@layout/edititemfragment" />
+
 
 </navigation>

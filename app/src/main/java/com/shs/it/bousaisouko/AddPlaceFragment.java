@@ -26,7 +26,7 @@ public class AddPlaceFragment extends Fragment {
     FirebaseFirestore db;
     public AddPlaceFragment() {}
     EditText addPlaceName;
-    Button submitAddPlace;
+    Button submitAddPlace, backButton;
     String shelterID;
 
     @Override
@@ -39,10 +39,15 @@ public class AddPlaceFragment extends Fragment {
         @Override
         public void onViewCreated(View view, Bundle savedInstanceState) {
             super.onViewCreated(view, savedInstanceState);
-            db = FirebaseFirestore.getInstance(); // 初期化
+            db = FirebaseFirestore.getInstance();
             addPlaceName = view.findViewById(R.id.addPlaceName);
             submitAddPlace = view.findViewById(R.id.AddsubmitPlace);
             shelterID = "";
+            backButton = view.findViewById(R.id.backButton);
+
+            backButton.setOnClickListener(v -> {
+                NavHostFragment.findNavController(this).popBackStack();
+            });
 
             submitAddPlace.setOnClickListener(v -> {
                 String place = addPlaceName.getText().toString().trim();
