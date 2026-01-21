@@ -12,6 +12,9 @@
     <action
         android:id="@+id/action_findPlace_to_addPlace"
         app:destination="@id/addPlaceFragment" />
+    <action
+        android:id="@+id/action_findPlace_to_itemList"
+        app:destination="@id/itemlistflagment" />
 </fragment>
 
     <fragment
@@ -19,5 +22,10 @@
         android:name="com.shs.it.bousaisouko.AddPlaceFragment"
         android:label="追加画面"
         tools:layout="@layout/addplacefragment" />
+    <fragment
+        android:id="@+id/itemlistflagment"
+        android:name="com.shs.it.bousaisouko.itemlistflagment"
+        android:label="一覧画面"
+        tools:layout="@layout/itemlistflagment" />
 
 </navigation>

@@ -23,10 +23,12 @@
             android:layout_height="wrap_content"
             android:hint="避難場所を入力"
             android:minHeight="48dp"
-            android:padding="12dp" />
+            android:padding="12dp"
+            android:imeOptions="actionDone"
+            android:singleLine="true"/>
 
         <Button
-            android:id="@+id/submitPlace"
+            android:id="@+id/AddsubmitPlace"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"

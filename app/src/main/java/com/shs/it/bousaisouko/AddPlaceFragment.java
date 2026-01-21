@@ -1,22 +1,33 @@
 package com.shs.it.bousaisouko;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 
 import androidx.fragment.app.Fragment;
+import androidx.navigation.fragment.NavHostFragment;
 
-import com.google.firebase.database.FirebaseDatabase;
+import android.widget.Toast;
+
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class AddPlaceFragment extends Fragment {
-    FirebaseDatabase db;
+    FirebaseFirestore db;
     public AddPlaceFragment() {}
     EditText addPlaceName;
     Button submitAddPlace;
+    String shelterID;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -24,56 +35,66 @@ public class AddPlaceFragment extends Fragment {
         return inflater.inflate(R.layout.addplacefragment, container, false);
     }
 
-    @Override
-    public void onViewCreated(View view, Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
 
-        db = FirebaseDatabase.getInstance("https://bousaisouko-default-rtdb.firebaseio.com/");
+        @Override
+        public void onViewCreated(View view, Bundle savedInstanceState) {
+            super.onViewCreated(view, savedInstanceState);
+            db = FirebaseFirestore.getInstance(); // 初期化
+            addPlaceName = view.findViewById(R.id.addPlaceName);
+            submitAddPlace = view.findViewById(R.id.AddsubmitPlace);
+            shelterID = "";
 
-        addPlaceName = view.findViewById(R.id.addPlaceName);
-        submitAddPlace = view.findViewById(R.id.submitPlace);
+            submitAddPlace.setOnClickListener(v -> {
+                String place = addPlaceName.getText().toString().trim();
+                if (place.isEmpty()) return;
 
-        if (submitAddPlace != null) {
-            android.widget.Toast.makeText(getContext(), "ボタンを認識しました！", android.widget.Toast.LENGTH_SHORT).show();
-        } else {
-            android.widget.Toast.makeText(getContext(), "エラー：ボタンが見つかりません", android.widget.Toast.LENGTH_LONG).show();
+                shelterID = place;
+
+                db.collection("shelters")
+                        .document(shelterID)
+                        .get()
+                        .addOnCompleteListener(task -> {
+                            if (task.isSuccessful() && task.getResult().exists()) {
+                                Toast.makeText(getContext(), "このIDは既に登録されています", Toast.LENGTH_SHORT).show();
+                                addPlaceName.setError("このIDは既に登録されています");
+                            } else {
+                                Toast.makeText(getContext(), "セーブ中", Toast.LENGTH_SHORT).show();
+                                saveToFirestore(place);
+                            }
+                        });
+            });
+
+            addPlaceName.setOnEditorActionListener((v, actionId, event) -> {
+                if (actionId == EditorInfo.IME_ACTION_DONE ||
+                        (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER)) {
+
+                    // 1. キーボードを隠す
+                    InputMethodManager imm = (InputMethodManager) requireContext().getSystemService(Context.INPUT_METHOD_SERVICE);
+                    if (imm != null) {
+                        imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
+                    }
+
+                    //フォーカスを外す
+                    v.clearFocus();
+
+                    return true; // 処理完了をシステムに伝える
+                }
+                return false;
+            });
         }
 
-        submitAddPlace.setOnClickListener(v -> {
-            String place = addPlaceName.getText().toString().trim();
+    private void saveToFirestore(String place) {
+        Map<String, Object> data = new HashMap<>();
+        data.put("name", place);
 
-            if (place.isEmpty()) {
-                addPlaceName.setError("名前を入力してください");
-                return;
-            }
+        Map<String, Object> emptyData = new HashMap<>();
 
-            db.getReference("shelters")
-                    .orderByValue()
-                    .equalTo(place)
-                    .get()
-                    .addOnCompleteListener(task -> {
-                        if (task.isSuccessful()) {
-                            if (task.getResult().exists()) {
-                                addPlaceName.setError("この場所は既に登録されています");
-                            } else {
-                                saveToFirebase(place);
-                            }
-                        } else {
-                            Log.e("Firebase", "検索エラー", task.getException());
-                        }
-                    });
-        });
-    }
-
-    private void saveToFirebase(String place) {
-        Log.d("Firebase", "保存処理を開始します: " + place);
-        db.getReference("shelters").push().setValue(place)
+        db.collection("shelters").document(shelterID)
+                .set(emptyData)
                 .addOnSuccessListener(aVoid -> {
-                    Log.d("Firebase", "保存成功。戻る処理を実行します。");
-                    androidx.navigation.Navigation.findNavController(requireView()).popBackStack();
-                })
-                .addOnFailureListener(e -> {
-                    Log.e("Firebase", "保存失敗: " + e.getMessage());
+                    Log.d("Firestore", "空のドキュメントを作成しました");
                 });
+        Toast.makeText(getContext(), "セーブ完了", Toast.LENGTH_SHORT).show();
+        NavHostFragment.findNavController(this).popBackStack();
     }
 }
