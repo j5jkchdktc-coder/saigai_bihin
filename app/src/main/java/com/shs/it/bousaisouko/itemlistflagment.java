@@ -92,6 +92,19 @@ public class itemlistflagment extends Fragment {
         backButton.setOnClickListener(v -> {
             NavHostFragment.findNavController(this).popBackStack();
         });
+
+        addButton.setOnClickListener(v -> {
+            Bundle bundle = new Bundle();
+            bundle.putString("placeID", resevedPlaceID);
+
+            try {
+                androidx.navigation.fragment.NavHostFragment.findNavController(this)
+                        .navigate(R.id.action_itemlistflagment_to_additemfragment, bundle);
+            } catch (Exception e) {
+                Log.e("itemlistflagment", "ナビゲーションエラー: " + e.getMessage());
+                Toast.makeText(getContext(), "ナビゲーションエラーが発生しました", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void fetchItemsFromFirestore(String shelterID) {

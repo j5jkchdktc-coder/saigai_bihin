@@ -1,9 +1,14 @@
 package com.shs.it.bousaisouko;
 
+import android.content.Context;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -13,6 +18,7 @@ import androidx.fragment.app.Fragment;
 
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -25,6 +31,8 @@ public class EditItemFragment extends Fragment {
     Button submitEditItemButton;
     TextView Item_Name_display;
     TextView Item_Count_display;
+
+    int newCount = 0;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -51,52 +59,81 @@ public class EditItemFragment extends Fragment {
             editTextAndShowCount.setText(String.valueOf(count));
 
             increaseCountButton.setOnClickListener(v -> {
-                int currentCount = Integer.parseInt(editTextAndShowCount.getText().toString());
-                currentCount++;
+                String input = editTextAndShowCount.getText().toString().trim();
+                int currentCount = 0;
+                if (!input.isEmpty()) {
+                    try {
+                        currentCount = Integer.parseInt(input);
+                        currentCount++;
+                    } catch (NumberFormatException e) {
+                        currentCount = Integer.MAX_VALUE;
+                    }
+                }
                 editTextAndShowCount.setText(String.valueOf(currentCount));
             });
             decreaseCountButton.setOnClickListener(v -> {
-                int currentCount = Integer.parseInt(editTextAndShowCount.getText().toString());
+                String input = editTextAndShowCount.getText().toString().trim();
+                int currentCount = 0;
+                if (!input.isEmpty()) {
+                    try {
+                        currentCount = Integer.parseInt(input);
+                    } catch (NumberFormatException e) {
+                        currentCount = Integer.MAX_VALUE;
+                    }
+                }
                 if (currentCount > 0) {
                     currentCount--;
-                    editTextAndShowCount.setText(String.valueOf(currentCount));
                 }
+                editTextAndShowCount.setText(String.valueOf(currentCount));
             });
 
-            // EditItemFragment.java の submitEditItemButton.setOnClickListener 内
 
             submitEditItemButton.setOnClickListener(v -> {
-                int newCount = Integer.parseInt(editTextAndShowCount.getText().toString());
+                String input = editTextAndShowCount.getText().toString().trim();
+                newCount = 0;
+                if (!input.isEmpty()) {
+                    try {
+                        newCount = Integer.parseInt(input);
+                    } catch (NumberFormatException e) {
+                        newCount = Integer.MAX_VALUE;
+                    }
+                }
                 String itemName = Item_Name_display.getText().toString();
-                // 前の画面から placeID も受け取っておく必要があります
                 String placeID = getArguments().getString("placeID");
 
-                FirebaseFirestore db = FirebaseFirestore.getInstance();
+                try {
+                    FirebaseFirestore db = FirebaseFirestore.getInstance();
 
-                // 1. まず現在のドキュメントを取得
-                db.collection("shelters").document(placeID).get().addOnSuccessListener(documentSnapshot -> {
-                    if (documentSnapshot.exists()) {
-                        List<Map<String, Object>> itemsArray = (List<Map<String, Object>>) documentSnapshot.get("items");
+                    db.collection("shelters").document(placeID).get().addOnSuccessListener(documentSnapshot -> {
+                        if (documentSnapshot.exists()) {
+                            List<Map<String, Object>> itemsArray = (List<Map<String, Object>>) documentSnapshot.get("items");
 
-                        if (itemsArray != null) {
-                            for (Map<String, Object> itemMap : itemsArray) {
-                                if (itemName.equals(itemMap.get("name"))) {
-                                    itemMap.put("count", newCount);
-                                    break;
+                            try {
+                                for (Map<String, Object> itemMap : itemsArray) {
+                                    if (itemName.equals(itemMap.get("name"))) {
+                                        itemMap.put("count", newCount);
+                                        break;
+                                    }
                                 }
-                            }
 
-                            //Firestoreに保存
-                            db.collection("shelters").document(placeID)
-                                    .update("items", itemsArray)
-                                    .addOnSuccessListener(aVoid -> {
-                                        Toast.makeText(getContext(), "更新しました", Toast.LENGTH_SHORT).show();
-                                        getParentFragmentManager().popBackStack();
-                                    })
-                                    .addOnFailureListener(e -> Toast.makeText(getContext(), "更新失敗", Toast.LENGTH_SHORT).show());
+                                db.collection("shelters").document(placeID)
+                                        .update("items", itemsArray)
+                                        .addOnSuccessListener(aVoid -> {
+                                            Toast.makeText(getContext(), "更新しました", Toast.LENGTH_SHORT).show();
+                                            getParentFragmentManager().popBackStack();
+                                        })
+                                        .addOnFailureListener(e -> Toast.makeText(getContext(), "更新失敗", Toast.LENGTH_SHORT).show());
+
+                            } catch (Exception e) {
+                                Toast.makeText(getContext(), "保存の際にリスト構造が無であった可能性があります。", Toast.LENGTH_SHORT).show();
+                                throw new RuntimeException(e);
+                            }
                         }
-                    }
-                });
+                    });
+                } catch (Exception e) {
+                    Toast.makeText(getContext(), "Firebaseのデータベースを取得できませんでした。", Toast.LENGTH_SHORT).show();
+                    throw new RuntimeException(e);
+                }
             });
         }
     }
