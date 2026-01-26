@@ -25,7 +25,7 @@ import java.util.Map;
 public class AddPlaceFragment extends Fragment {
     FirebaseFirestore db;
     public AddPlaceFragment() {}
-    EditText addPlaceName;
+    EditText addPlaceName, inputPassword;
     Button submitAddPlace, backButton;
     String shelterID;
 
@@ -44,6 +44,7 @@ public class AddPlaceFragment extends Fragment {
             submitAddPlace = view.findViewById(R.id.AddsubmitPlace);
             shelterID = "";
             backButton = view.findViewById(R.id.backButton);
+            inputPassword = view.findViewById(R.id.inputPassword);
 
             backButton.setOnClickListener(v -> {
                 NavHostFragment.findNavController(this).popBackStack();
@@ -51,7 +52,17 @@ public class AddPlaceFragment extends Fragment {
 
             submitAddPlace.setOnClickListener(v -> {
                 String place = addPlaceName.getText().toString().trim();
-                if (place.isEmpty()) return;
+                String password = inputPassword.getText().toString();
+
+                if (place.isEmpty()) {
+                    addPlaceName.setError("場所名を入力してください");
+                    return;
+                }
+
+                if (password.length() != 4) {
+                    inputPassword.setError("パスワードは4桁の数字で入力してください");
+                    return;
+                }
 
                 shelterID = place;
 
@@ -60,11 +71,10 @@ public class AddPlaceFragment extends Fragment {
                         .get()
                         .addOnCompleteListener(task -> {
                             if (task.isSuccessful() && task.getResult().exists()) {
-                                Toast.makeText(getContext(), "このIDは既に登録されています", Toast.LENGTH_SHORT).show();
                                 addPlaceName.setError("このIDは既に登録されています");
                             } else {
                                 Toast.makeText(getContext(), "セーブ中", Toast.LENGTH_SHORT).show();
-                                saveToFirestore(place);
+                                saveToFirestore(place, password);
                             }
                         });
             });
@@ -73,22 +83,36 @@ public class AddPlaceFragment extends Fragment {
                 if (actionId == EditorInfo.IME_ACTION_DONE ||
                         (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER)) {
 
-                    // 1. キーボードを隠す
                     InputMethodManager imm = (InputMethodManager) requireContext().getSystemService(Context.INPUT_METHOD_SERVICE);
                     if (imm != null) {
                         imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
                     }
 
-                    //フォーカスを外す
                     v.clearFocus();
 
-                    return true; // 処理完了をシステムに伝える
+                    return true;
                 }
                 return false;
             });
+            inputPassword.setOnEditorActionListener((v, actionId, event) -> {
+                if (actionId == EditorInfo.IME_ACTION_DONE ||
+                        (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER)) {
+
+                    InputMethodManager imm = (InputMethodManager) requireContext().getSystemService(Context.INPUT_METHOD_SERVICE);
+                    if (imm != null) {
+                        imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
+                    }
+
+                    v.clearFocus();
+
+                    return true;
+                }
+                return false;
+            });
+
         }
 
-    private void saveToFirestore(String place) {
+    private void saveToFirestore(String place, String pass) {
         Map<String, Object> data = new HashMap<>();
         data.put("name", place);
 
@@ -98,6 +122,19 @@ public class AddPlaceFragment extends Fragment {
                 .set(emptyData)
                 .addOnSuccessListener(aVoid -> {
                     Log.d("Firestore", "空のドキュメントを作成しました");
+                });
+
+        Map<String, Object> passwordData = new HashMap<>();
+        passwordData.put("password", pass);
+
+        db.collection("shelters")
+                .document(shelterID)
+                .update(passwordData)
+                .addOnSuccessListener(aVoid -> {
+                    Log.d("Firestore", "パスワードが正常に保存されました");
+                })
+                .addOnFailureListener(e -> {
+                    Log.w("Firestore", "パスワードの保存に失敗しました", e);
                 });
         Toast.makeText(getContext(), "セーブ完了", Toast.LENGTH_SHORT).show();
         NavHostFragment.findNavController(this).popBackStack();

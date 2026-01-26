@@ -13,8 +13,8 @@
         android:id="@+id/action_findPlace_to_addPlace"
         app:destination="@id/addPlaceFragment" />
     <action
-        android:id="@+id/action_findPlace_to_itemList"
-        app:destination="@id/itemlistflagment" />
+        android:id="@+id/action_findPlaceFlagment_to_showitemlistfragment"
+        app:destination="@id/showitemlistfragment" />
 </fragment>
 
     <fragment
@@ -48,6 +48,26 @@
         android:name="com.shs.it.bousaisouko.AddItemFragment"
         android:label="備品追加画面"
         tools:layout="@layout/additemfragment" />
+
+    <fragment
+        android:id="@+id/showitemlistfragment"
+        android:name="com.shs.it.bousaisouko.ShowItemListFragment"
+        android:label="備品表示画面"
+        tools:layout="@layout/showitemlistfragment" >
+        <action
+            android:id="@+id/action_showitemlistfragment_to_passwordFragment"
+            app:destination="@id/passwordFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/passwordFragment"
+        android:name="com.shs.it.bousaisouko.PasswordFragment"
+        android:label="パスワード画面"
+        tools:layout="@layout/passwordfragment" >
+        <action
+            android:id="@+id/action_passwordFragment_to_itemlistflagment"
+            app:destination="@id/itemlistflagment" />
+    </fragment>
 
 
 </navigation>

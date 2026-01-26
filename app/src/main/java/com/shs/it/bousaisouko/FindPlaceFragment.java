@@ -57,7 +57,7 @@ public class FindPlaceFragment extends Fragment {
                     bundle.putString("placeID", placeID);
 
                     NavHostFragment.findNavController(this)
-                            .navigate(R.id.action_findPlace_to_itemList, bundle);
+                            .navigate(R.id.action_findPlaceFlagment_to_showitemlistfragment, bundle);
                 } else {
                     inputPlace.setError("このIDは登録されていません");
                 }

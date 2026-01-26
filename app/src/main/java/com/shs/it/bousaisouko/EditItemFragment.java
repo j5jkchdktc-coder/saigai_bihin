@@ -29,6 +29,7 @@ public class EditItemFragment extends Fragment {
     Button increaseCountButton;
     Button decreaseCountButton;
     Button submitEditItemButton;
+    Button delateItemButton;
     TextView Item_Name_display;
     TextView Item_Count_display;
 
@@ -49,6 +50,7 @@ public class EditItemFragment extends Fragment {
         increaseCountButton = view.findViewById(R.id.CountUpButton);
         decreaseCountButton = view.findViewById(R.id.CountDownButton);
         submitEditItemButton = view.findViewById(R.id.submit);
+        delateItemButton = view.findViewById(R.id.delateItemButton);
 
         if (getArguments() != null) {
             String name = getArguments().getString("itemName");
@@ -85,6 +87,35 @@ public class EditItemFragment extends Fragment {
                     currentCount--;
                 }
                 editTextAndShowCount.setText(String.valueOf(currentCount));
+            });
+
+            delateItemButton.setOnClickListener(v -> {
+                String itemName = Item_Name_display.getText().toString();
+                String placeID = getArguments().getString("placeID");
+
+                FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+                db.collection("shelters").document(placeID).get().addOnSuccessListener(documentSnapshot -> {
+                    if (documentSnapshot.exists()) {
+                        List<Map<String, Object>> itemsArray = (List<Map<String, Object>>) documentSnapshot.get("items");
+
+                        if (itemsArray != null) {
+                            boolean removed = itemsArray.removeIf(item -> itemName.equals(item.get("name")));
+
+                            if (removed) {
+                                db.collection("shelters").document(placeID)
+                                        .update("items", itemsArray)
+                                        .addOnSuccessListener(aVoid -> {
+                                            Toast.makeText(getContext(), "削除しました", Toast.LENGTH_SHORT).show();
+                                            getParentFragmentManager().popBackStack(); // 前の画面に戻る
+                                        })
+                                        .addOnFailureListener(e -> Toast.makeText(getContext(), "削除に失敗しました", Toast.LENGTH_SHORT).show());
+                            }
+                        }
+                    }
+                }).addOnFailureListener(e -> {
+                    Toast.makeText(getContext(), "データベース接続エラー", Toast.LENGTH_SHORT).show();
+                });
             });
 
 

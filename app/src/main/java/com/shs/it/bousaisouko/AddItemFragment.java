@@ -80,7 +80,7 @@ public class AddItemFragment extends Fragment {
             int finalCount = getSafeCount();
 
             if (itemName.isEmpty()) {
-                Toast.makeText(getContext(), "アイテム名を入力してください", Toast.LENGTH_SHORT).show();
+                ItemNameInput.setError("アイテム名を入力してください");
                 return;
             }
 
@@ -95,7 +95,7 @@ public class AddItemFragment extends Fragment {
                                 for (Map<String, Object> itemMap : itemsArray) {
                                     String existingName = (String) itemMap.get("name");
                                     if (itemName.equalsIgnoreCase(existingName)) {
-                                        Toast.makeText(getContext(), "エラー: 同じ名前のアイテムが既にあります", Toast.LENGTH_SHORT).show();
+                                        ItemNameInput.setError("このアイテムは既に存在します");
                                         SubmitButton.setEnabled(true);
                                         return;
                                     }

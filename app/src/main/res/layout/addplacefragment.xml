@@ -6,30 +6,73 @@
     android:layout_height="match_parent">
 
     <LinearLayout
-        android:layout_width="match_parent"  android:layout_height="wrap_content" android:layout_margin="32dp"         android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="32dp"
+        android:gravity="center"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <EditText
-            android:id="@+id/addPlaceName"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="追加する避難場所を入力"
-            android:minHeight="48dp"
-            android:padding="12dp"
-            android:imeOptions="actionDone"
-            android:singleLine="true"
-            />
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/textView7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="避難所名："
+                android:textSize="20sp"/>
+
+            <EditText
+                android:id="@+id/addPlaceName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1000"
+                android:imeOptions="actionDone"
+                android:minHeight="48dp"
+                android:padding="12dp"
+                android:singleLine="true" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/textView8"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="0"
+                android:text="パスワード："
+                android:textSize="20sp"/>
+
+            <EditText
+                android:id="@+id/inputPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ems="10"
+                android:hint="4桁の数字"
+                android:importantForAccessibility="yes"
+                android:inputType="numberPassword"
+                android:maxLength="4"
+                android:minHeight="48dp"
+                android:padding="8dp" />
+
+        </LinearLayout>
 
         <Button
             android:id="@+id/AddsubmitPlace"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
             android:text="決定" />
+
     </LinearLayout>
 
     <Button
