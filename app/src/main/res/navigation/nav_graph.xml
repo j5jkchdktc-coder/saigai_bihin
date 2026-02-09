@@ -7,7 +7,7 @@
     android:id="@+id/findPlaceFlagment"
     android:name="com.shs.it.bousaisouko.FindPlaceFragment"
     android:label="検索画面"
-    tools:layout="@layout/findplaceflagment" >
+    tools:layout="@layout/fragment_find_place" >
 
     <action
         android:id="@+id/action_findPlace_to_addPlace"
@@ -21,12 +21,12 @@
         android:id="@+id/addPlaceFragment"
         android:name="com.shs.it.bousaisouko.AddPlaceFragment"
         android:label="追加画面"
-        tools:layout="@layout/addplacefragment" />
+        tools:layout="@layout/fragment_add_place" />
     <fragment
         android:id="@+id/itemlistflagment"
         android:name="com.shs.it.bousaisouko.itemlistflagment"
         android:label="一覧画面"
-        tools:layout="@layout/itemlistflagment" >
+        tools:layout="@layout/fragment_item_list" >
 
         <action
             android:id="@+id/action_itemlistflagment_to_edititemfragment"
@@ -41,19 +41,19 @@
         android:id="@+id/edititemfragment"
         android:name="com.shs.it.bousaisouko.EditItemFragment"
         android:label="編集画面"
-        tools:layout="@layout/edititemfragment" />
+        tools:layout="@layout/fragment_edit_item" />
 
     <fragment
         android:id="@+id/additemfragment"
         android:name="com.shs.it.bousaisouko.AddItemFragment"
         android:label="備品追加画面"
-        tools:layout="@layout/additemfragment" />
+        tools:layout="@layout/fragment_add_item" />
 
     <fragment
         android:id="@+id/showitemlistfragment"
         android:name="com.shs.it.bousaisouko.ShowItemListFragment"
         android:label="備品表示画面"
-        tools:layout="@layout/showitemlistfragment" >
+        tools:layout="@layout/fragment_show_item_list" >
         <action
             android:id="@+id/action_showitemlistfragment_to_passwordFragment"
             app:destination="@id/passwordFragment" />
@@ -63,7 +63,7 @@
         android:id="@+id/passwordFragment"
         android:name="com.shs.it.bousaisouko.PasswordFragment"
         android:label="パスワード画面"
-        tools:layout="@layout/passwordfragment" >
+        tools:layout="@layout/fragment_password" >
         <action
             android:id="@+id/action_passwordFragment_to_itemlistflagment"
             app:destination="@id/itemlistflagment" />
