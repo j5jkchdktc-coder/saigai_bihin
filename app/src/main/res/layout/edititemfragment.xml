@@ -8,12 +8,14 @@
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:gravity="center"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:gravity="center">
+        app:layout_constraintVertical_bias="1.0">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -24,10 +26,10 @@
                 android:id="@+id/Item_Name_TextView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:gravity="center"
                 android:text="Item_Name"
-                android:textSize="20sp"
-                android:layout_weight="1"/>
+                android:textSize="20sp" />
 
             <TextView
                 android:id="@+id/Item_Count_TextView"
@@ -36,7 +38,7 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:text="Item_Count"
-                android:textSize="20sp"/>
+                android:textSize="20sp" />
 
             <TextView
                 android:id="@+id/textView6"
@@ -45,14 +47,20 @@
                 android:layout_weight=".5"
                 android:gravity="center"
                 android:text="個"
-                android:textSize="20sp"/>
+                android:textSize="20sp" />
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/textView9"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="" />
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="100dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/textView4"
@@ -60,7 +68,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="個数: "
-                android:textSize="20sp"/>
+                android:textSize="20sp" />
 
 
             <EditText
@@ -69,11 +77,11 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:ems="10"
-                android:inputType="number"
                 android:hint="個数を入力"
+                android:importantForAccessibility="yes"
+                android:inputType="number"
                 android:minHeight="48dp"
-                android:padding="8dp"
-                android:importantForAccessibility="yes" />
+                android:padding="8dp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -85,55 +93,67 @@
                     android:id="@+id/CountUpButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:backgroundTint="#4CAF50"
                     android:text="+1" />
 
                 <Button
                     android:id="@+id/CountDownButton"
-                    android:layout_width="match_parent"
+                    android:layout_width="99dp"
                     android:layout_height="wrap_content"
+                    android:backgroundTint="#EF5350"
                     android:text="-1" />
             </LinearLayout>
 
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/textView12"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="" />
+
+        <TextView
+            android:id="@+id/textView10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="" />
+
+        <TextView
+            android:id="@+id/textView13"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="100dp"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/textView10"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="" />
-
             <Button
                 android:id="@+id/submit"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="1dp"
+                android:layout_height="81dp"
                 android:layout_weight="1"
+                android:backgroundTint="#1976D2"
                 android:text="決定" />
 
-            <TextView
-                android:id="@+id/textView9"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+            <Button
+                android:id="@+id/delateItemButton"
+                android:layout_width="0dp"
+                android:layout_height="80dp"
                 android:layout_weight="1"
-                android:text="" />
+                android:backgroundTint="#D32F2F"
+                android:text="削除"
+                />
+
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center">
+            android:gravity="center"
+            android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/delateItemButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="削除" />
         </LinearLayout>
 
 

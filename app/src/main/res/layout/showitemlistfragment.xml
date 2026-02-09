@@ -22,9 +22,10 @@
 
             <Button
                 android:id="@+id/button_back"
-                android:layout_width="0dp"
+                android:layout_width="72dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
+                android:backgroundTint="#78909C"
                 android:text="戻る"
                 android:textSize="20sp" />
 
@@ -37,18 +38,19 @@
 
             <TextView
                 android:id="@+id/textView"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="" />
 
             <Button
                 android:id="@+id/ToEditPasswardButton"
-                android:layout_width="0dp"
+                android:layout_width="79dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="編集"
-                android:textSize="20sp" />
+                android:textSize="20sp"
+                app:backgroundTint="#1976D2" />
         </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView

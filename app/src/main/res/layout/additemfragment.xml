@@ -7,8 +7,8 @@
 
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="411dp"
+        android:layout_height="316dp"
         android:gravity="center"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -41,6 +41,18 @@
                 android:padding="12dp" />
 
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/textView14"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="" />
+
+        <TextView
+            android:id="@+id/textView15"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="" />
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -79,41 +91,53 @@
                     android:id="@+id/CountUpButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:backgroundTint="#4CAF50"
                     android:text="+1" />
 
                 <Button
                     android:id="@+id/CountDownButton"
-                    android:layout_width="match_parent"
+                    android:layout_width="109dp"
                     android:layout_height="wrap_content"
+                    android:backgroundTint="#EF5350"
                     android:text="-1" />
             </LinearLayout>
 
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/textView16"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="" />
+
         <Button
             android:id="@+id/SubmitButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="111dp"
+            android:layout_height="78dp"
+            android:backgroundTint="#1976D2"
             android:text="追加"
-            android:textSize="20sp"/>
+            android:textSize="20sp" />
 
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/linearLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="411dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="4dp"
         android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <Button
-            android:layout_width="wrap_content"
+            android:id="@+id/BackButton"
+            android:layout_width="116dp"
             android:layout_height="match_parent"
             android:text="戻る"
             android:textSize="20sp"
-            android:id="@+id/BackButton" />
+            android:backgroundTint="#78909C"/>
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
