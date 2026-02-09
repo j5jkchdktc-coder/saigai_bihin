@@ -25,7 +25,7 @@
         android:layout_marginTop="32dp"
         app:cardCornerRadius="16dp"
         app:cardElevation="4dp"
-        app:layout_constraintTop_toBottomOf="@id/titleEdit">
+        app:layout_constraintTop_toBottomOf="@+id/titleEdit">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -80,7 +80,7 @@
         android:text="新しい個数"
         style="@style/ElderlyText"
         android:layout_marginTop="32dp"
-        app:layout_constraintTop_toBottomOf="@id/currentItemCard"
+        app:layout_constraintTop_toBottomOf="@+id/currentItemCard"
         app:layout_constraintStart_toStartOf="parent" />
 
     <LinearLayout
@@ -90,7 +90,7 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:layout_marginTop="8dp"
-        app:layout_constraintTop_toBottomOf="@id/labelNewCount"
+        app:layout_constraintTop_toBottomOf="@+id/labelNewCount"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -135,7 +135,7 @@
         android:text="保存する"
         android:backgroundTint="@color/primary_blue"
         android:layout_marginTop="32dp"
-        app:layout_constraintTop_toBottomOf="@id/countLayout"
+        app:layout_constraintTop_toBottomOf="@+id/countLayout"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
@@ -147,7 +147,7 @@
         android:text="この備品を削除する"
         android:backgroundTint="@color/error_red"
         android:layout_marginTop="16dp"
-        app:layout_constraintTop_toBottomOf="@id/submit"
+        app:layout_constraintTop_toBottomOf="@+id/submit"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

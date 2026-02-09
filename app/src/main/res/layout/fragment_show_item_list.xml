@@ -31,8 +31,8 @@
             android:layout_height="wrap_content"
             android:text="備品一覧"
             style="@style/ElderlyTitle"
-            app:layout_constraintStart_toEndOf="@id/button_back"
-            app:layout_constraintEnd_toStartOf="@id/ToEditPasswardButton"
+            app:layout_constraintStart_toEndOf="@+id/button_back"
+            app:layout_constraintEnd_toStartOf="@+id/ToEditPasswardButton"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
@@ -55,7 +55,7 @@
         android:padding="8dp"
         android:clipToPadding="false"
         tools:listitem="@layout/showitem_list"
-        app:layout_constraintTop_toBottomOf="@id/headerLayout"
+        app:layout_constraintTop_toBottomOf="@+id/headerLayout"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

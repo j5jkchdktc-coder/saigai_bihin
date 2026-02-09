@@ -23,9 +23,9 @@
         android:layout_height="wrap_content"
         android:text="備品を追加"
         style="@style/ElderlyTitle"
-        app:layout_constraintTop_toTopOf="@id/BackButton"
-        app:layout_constraintBottom_toBottomOf="@id/BackButton"
-        app:layout_constraintStart_toEndOf="@id/BackButton"
+        app:layout_constraintTop_toTopOf="@+id/BackButton"
+        app:layout_constraintBottom_toBottomOf="@+id/BackButton"
+        app:layout_constraintStart_toEndOf="@+id/BackButton"
         app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
@@ -35,7 +35,7 @@
         android:text="備品の名前"
         style="@style/ElderlyText"
         android:layout_marginTop="32dp"
-        app:layout_constraintTop_toBottomOf="@id/BackButton"
+        app:layout_constraintTop_toBottomOf="@+id/BackButton"
         app:layout_constraintStart_toStartOf="parent" />
 
     <EditText
@@ -47,7 +47,7 @@
         android:padding="16dp"
         android:textSize="24sp"
         android:inputType="text"
-        app:layout_constraintTop_toBottomOf="@id/labelName"
+        app:layout_constraintTop_toBottomOf="@+id/labelName"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
@@ -58,7 +58,7 @@
         android:text="個数"
         style="@style/ElderlyText"
         android:layout_marginTop="24dp"
-        app:layout_constraintTop_toBottomOf="@id/InputItemName"
+        app:layout_constraintTop_toBottomOf="@+id/InputItemName"
         app:layout_constraintStart_toStartOf="parent" />
 
     <LinearLayout
@@ -68,7 +68,7 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:layout_marginTop="8dp"
-        app:layout_constraintTop_toBottomOf="@id/labelCount"
+        app:layout_constraintTop_toBottomOf="@+id/labelCount"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -113,7 +113,7 @@
         android:text="この内容で追加する"
         android:backgroundTint="@color/primary_blue"
         android:layout_marginTop="48dp"
-        app:layout_constraintTop_toBottomOf="@id/countLayout"
+        app:layout_constraintTop_toBottomOf="@+id/countLayout"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
