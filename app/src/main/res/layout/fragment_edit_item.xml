@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/titleEdit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="備品を変更"
+        style="@style/ElderlyTitle"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/currentItemCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="4dp"
+        app:layout_constraintTop_toBottomOf="@+id/titleEdit">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/Item_Name_TextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="アイテム名"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_dark" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="現在の個数: "
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/Item_Count_TextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/primary_blue" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" 個"
+                    android:textSize="20sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/labelNewCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="新しい個数"
+        style="@style/ElderlyText"
+        android:layout_marginTop="32dp"
+        app:layout_constraintTop_toBottomOf="@+id/currentItemCard"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/countLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@+id/labelNewCount"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <Button
+            android:id="@+id/CountDownButton"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:text="ー"
+            android:textSize="32sp"
+            android:backgroundTint="@color/error_red"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:textColor="@color/white" />
+
+        <EditText
+            android:id="@+id/editAndShowCount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:hint="0"
+            android:minHeight="72dp"
+            android:textSize="32sp"
+            android:inputType="number"
+            android:layout_marginHorizontal="16dp" />
+
+        <Button
+            android:id="@+id/CountUpButton"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:text="＋"
+            android:textSize="32sp"
+            android:backgroundTint="@color/success_green"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:textColor="@color/white" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/submit"
+        style="@style/ElderlyButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="保存する"
+        android:backgroundTint="@color/primary_blue"
+        android:layout_marginTop="32dp"
+        app:layout_constraintTop_toBottomOf="@+id/countLayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/delateItemButton"
+        style="@style/ElderlyButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="この備品を削除する"
+        android:backgroundTint="@color/error_red"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@+id/submit"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
