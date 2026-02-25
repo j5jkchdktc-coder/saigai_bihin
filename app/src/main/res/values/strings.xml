@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">Bousaisouko</string>
+    <string-array name="categories">
+        <item>共通</item>
+        <item>女性</item>
+        <item>男性</item>
+        <item>赤ちゃん</item>
+        <item>高齢者</item>
+        <item>ペット</item>
+    </string-array>
 </resources>

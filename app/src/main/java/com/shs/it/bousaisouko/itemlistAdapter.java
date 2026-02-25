@@ -41,6 +41,7 @@ public class itemlistAdapter extends RecyclerView.Adapter<itemlistAdapter.ItemVi
 
         holder.itemName.setText(currentItem.name);
         holder.itemCount.setText(String.valueOf(currentItem.count));
+        holder.itemCategory.setText(currentItem.category);
 
         // 編集ボタンのクリック処理
         holder.editButton.setOnClickListener(v -> {
@@ -58,12 +59,14 @@ public class itemlistAdapter extends RecyclerView.Adapter<itemlistAdapter.ItemVi
     static class ItemViewHolder extends RecyclerView.ViewHolder {
         TextView itemName;
         TextView itemCount;
+        TextView itemCategory;
         Button editButton; // 追加
 
         public ItemViewHolder(@NonNull View itemView) {
             super(itemView);
             itemName = itemView.findViewById(R.id.itemName);
             itemCount = itemView.findViewById(R.id.itemCount);
+            itemCategory = itemView.findViewById(R.id.itemCategoryLabel);
             editButton = itemView.findViewById(R.id.editButton);
         }
     }
