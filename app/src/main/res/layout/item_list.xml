@@ -15,22 +15,43 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16dp">
+        android:padding="12dp">
 
-        <TextView
-            android:id="@+id/itemName"
+        <CheckBox
+            android:id="@+id/itemCheckBox"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:scaleX="1.5"
+            android:scaleY="1.5" />
+
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="NULL"
-            android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
-            android:textColor="#212121"
-            android:textStyle="bold" />
+            android:orientation="vertical"
+            android:layout_marginStart="8dp">
+
+            <TextView
+                android:id="@+id/itemCategory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="カテゴリ"
+                android:textSize="14sp"
+                android:textColor="@color/primary_blue" />
+
+            <TextView
+                android:id="@+id/itemName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NULL"
+                style="@style/ElderlyText"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="12dp"
+            android:layout_marginEnd="8dp"
             android:gravity="bottom"
             android:orientation="horizontal">
 
@@ -39,7 +60,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="NULL"
-                android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium"
+                android:textSize="24sp"
                 android:textColor="#212121" />
 
             <TextView
@@ -47,24 +68,21 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="2dp"
-                android:layout_marginBottom="4dp"
                 android:text="個"
-                android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
-                android:textColor="#212121"
-                android:textSize="18dp" />
+                android:textSize="18sp"
+                android:textColor="#212121" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/editButton"
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="60dp"
             android:text="編集"
-            android:textSize="20sp"
+            android:textSize="18sp"
             android:textColor="#FFFFFF"
-            app:backgroundTint="#1976D2"
-            app:cornerRadius="8dp"
-            app:iconSize="20dp" />
+            app:backgroundTint="@color/primary_blue"
+            app:cornerRadius="8dp" />
 
     </LinearLayout>
 

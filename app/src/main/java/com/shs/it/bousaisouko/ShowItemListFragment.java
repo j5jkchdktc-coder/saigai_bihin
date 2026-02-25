@@ -57,9 +57,12 @@ public class ShowItemListFragment extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
 
-        adapter = new ShowItemListAdapter(itemList);
-        recyclerView.setAdapter(adapter);
-
+        adapter = new ShowItemListAdapter(itemList, new ShowItemListAdapter.OnItemCheckListener() {
+            @Override
+            public void onCheckChange(ShowItem item, boolean isChecked) {
+                updateItemCheckState(item, isChecked);
+            }
+        });
         recyclerView.setAdapter(adapter);
 
         if (resevedPlaceID != null) {
@@ -84,8 +87,6 @@ public class ShowItemListFragment extends Fragment {
     }
 
     private void fetchItemsFromFirestore(String shelterID) {
-        Log.d("DEBUG", "Firestoreから取得開始 ID: " + shelterID);
-
         db.collection("shelters")
                 .document(shelterID)
                 .get()
@@ -107,13 +108,26 @@ public class ShowItemListFragment extends Fragment {
                                 String name = (String) itemMap.get("name");
                                 Long countLong = (Long) itemMap.get("count");
                                 int count = (countLong != null) ? countLong.intValue() : 0;
+                                String category = (String) itemMap.get("category");
+                                Boolean checked = (Boolean) itemMap.get("isChecked");
 
-                                // ShowItem クラスのリストに追加
-                                itemList.add(new ShowItem(name, count));
+                                ShowItem showItem = new ShowItem(name, count);
+                                showItem.category = category != null ? category : "未分類";
+                                showItem.isChecked = checked != null ? checked : false;
+                                itemList.add(showItem);
                             }
                         }
                         adapter.notifyDataSetChanged();
                     }
                 });
+    }
+
+    private void updateItemCheckState(ShowItem item, boolean isChecked) {
+        // We need to update Firestore. Since it's an array, we'll update the whole list.
+        // This is not very efficient for large lists but works for this scope.
+        // First we convert ShowItem list back to something Firestore likes or just update the field.
+        db.collection("shelters").document(resevedPlaceID)
+                .update("items", itemList)
+                .addOnFailureListener(e -> Log.e("DEBUG", "Update failed", e));
     }
 }

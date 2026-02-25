@@ -9,8 +9,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -30,7 +32,10 @@ public class AddItemFragment extends Fragment {
     private FirebaseFirestore db;
     private String resevedPlaceID = null;
     private EditText ItemNameInput, ItemCountInput;
+    private Spinner CategorySpinner;
     private Button SubmitButton, BackButton, IncreaseButton, DecreaseButton;
+
+    private final String[] categories = {"全員共通", "男性向け", "女性向け", "高齢者向け", "乳幼児向け", "ペット向け", "その他"};
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -56,10 +61,16 @@ public class AddItemFragment extends Fragment {
 
         ItemNameInput = view.findViewById(R.id.InputItemName);
         ItemCountInput = view.findViewById(R.id.editAndShowCount);
+        CategorySpinner = view.findViewById(R.id.CategorySpinner);
         IncreaseButton = view.findViewById(R.id.CountUpButton);
         DecreaseButton = view.findViewById(R.id.CountDownButton);
         SubmitButton = view.findViewById(R.id.SubmitButton);
         BackButton = view.findViewById(R.id.BackButton);
+
+        // Spinnerの設定
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_item, categories);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        CategorySpinner.setAdapter(adapter);
 
         IncreaseButton.setOnClickListener(v -> {
             int count = getSafeCount();
@@ -78,6 +89,7 @@ public class AddItemFragment extends Fragment {
         SubmitButton.setOnClickListener(v -> {
             String itemName = ItemNameInput.getText().toString().trim();
             int finalCount = getSafeCount();
+            String selectedCategory = CategorySpinner.getSelectedItem().toString();
 
             if (itemName.isEmpty()) {
                 ItemNameInput.setError("アイテム名を入力してください");
@@ -101,7 +113,7 @@ public class AddItemFragment extends Fragment {
                                     }
                                 }
                             }
-                            saveItemToFirestore(itemName, finalCount);
+                            saveItemToFirestore(itemName, finalCount, selectedCategory);
                         }
                     })
                     .addOnFailureListener(e -> {
@@ -135,8 +147,8 @@ public class AddItemFragment extends Fragment {
         });
     }
 
-    private void saveItemToFirestore(String name, int count) {
-        Item newItem = new Item(name, count);
+    private void saveItemToFirestore(String name, int count, String category) {
+        Item newItem = new Item(name, count, category);
         db.collection("shelters")
                 .document(resevedPlaceID)
                 .update("items", FieldValue.arrayUnion(newItem))
