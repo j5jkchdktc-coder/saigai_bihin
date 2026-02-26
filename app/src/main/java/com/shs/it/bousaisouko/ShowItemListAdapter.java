@@ -30,6 +30,7 @@ public class ShowItemListAdapter extends RecyclerView.Adapter<ShowItemListAdapte
 
         holder.itemName.setText(currentItem.itemname);
         holder.itemCount.setText(String.valueOf(currentItem.itemcount));
+        holder.itemCategory.setText(currentItem.itemcategory);
     }
 
     @Override
@@ -40,11 +41,13 @@ public class ShowItemListAdapter extends RecyclerView.Adapter<ShowItemListAdapte
     static class ItemViewHolder extends RecyclerView.ViewHolder {
         TextView itemName;
         TextView itemCount;
+        TextView itemCategory;
 
         public ItemViewHolder(@NonNull View itemView) {
             super(itemView);
             itemName = itemView.findViewById(R.id.itemName);
             itemCount = itemView.findViewById(R.id.itemCount);
+            itemCategory = itemView.findViewById(R.id.itemCategoryLabel);
         }
     }
 }

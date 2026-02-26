@@ -9,8 +9,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -32,6 +34,7 @@ public class EditItemFragment extends Fragment {
     Button delateItemButton;
     TextView Item_Name_display;
     TextView Item_Count_display;
+    Spinner CategorySpinner;
 
     int newCount = 0;
 
@@ -51,14 +54,26 @@ public class EditItemFragment extends Fragment {
         decreaseCountButton = view.findViewById(R.id.CountDownButton);
         submitEditItemButton = view.findViewById(R.id.submit);
         delateItemButton = view.findViewById(R.id.delateItemButton);
+        CategorySpinner = view.findViewById(R.id.CategorySpinner);
+
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(requireContext(),
+                R.array.categories, android.R.layout.simple_spinner_item);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        CategorySpinner.setAdapter(adapter);
 
         if (getArguments() != null) {
             String name = getArguments().getString("itemName");
             int count = getArguments().getInt("itemCount");
+            String category = getArguments().getString("itemCategory");
 
             Item_Name_display.setText(name);
             Item_Count_display.setText(String.valueOf(count));
             editTextAndShowCount.setText(String.valueOf(count));
+
+            if (category != null) {
+                int spinnerPosition = adapter.getPosition(category);
+                CategorySpinner.setSelection(spinnerPosition);
+            }
 
             increaseCountButton.setOnClickListener(v -> {
                 String input = editTextAndShowCount.getText().toString().trim();
@@ -131,6 +146,7 @@ public class EditItemFragment extends Fragment {
                 }
                 String itemName = Item_Name_display.getText().toString();
                 String placeID = getArguments().getString("placeID");
+                String newCategory = CategorySpinner.getSelectedItem().toString();
 
                 try {
                     FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -143,6 +159,7 @@ public class EditItemFragment extends Fragment {
                                 for (Map<String, Object> itemMap : itemsArray) {
                                     if (itemName.equals(itemMap.get("name"))) {
                                         itemMap.put("count", newCount);
+                                        itemMap.put("category", newCategory);
                                         break;
                                     }
                                 }

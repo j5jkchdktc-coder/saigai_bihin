@@ -9,18 +9,23 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -30,7 +35,18 @@ public class AddItemFragment extends Fragment {
     private FirebaseFirestore db;
     private String resevedPlaceID = null;
     private EditText ItemNameInput, ItemCountInput;
-    private Button SubmitButton, BackButton, IncreaseButton, DecreaseButton;
+    private Button SubmitButton, BackButton, IncreaseButton, DecreaseButton, RecommendedButton;
+    private Spinner CategorySpinner;
+
+    private static final Map<String, String[]> RECOMMENDED_ITEMS = new HashMap<>();
+    static {
+        RECOMMENDED_ITEMS.put("共通", new String[]{"水", "非常食", "懐中電灯", "電池", "携帯トイレ", "ラジオ", "救急セット", "ホイッスル"});
+        RECOMMENDED_ITEMS.put("女性", new String[]{"生理用品", "ヘアゴム", "クレンジングシート", "サニタリーショーツ"});
+        RECOMMENDED_ITEMS.put("男性", new String[]{"カミソリ", "Tシャツ"});
+        RECOMMENDED_ITEMS.put("赤ちゃん", new String[]{"おむつ", "おしりふき", "粉ミルク", "哺乳瓶", "おくるみ"});
+        RECOMMENDED_ITEMS.put("高齢者", new String[]{"持病薬", "入れ歯洗浄剤", "補聴器用電池", "大人用おむつ", "介護食"});
+        RECOMMENDED_ITEMS.put("ペット", new String[]{"ペットフード", "ペットシーツ", "リード", "ケージ", "薬"});
+    }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -60,6 +76,13 @@ public class AddItemFragment extends Fragment {
         DecreaseButton = view.findViewById(R.id.CountDownButton);
         SubmitButton = view.findViewById(R.id.SubmitButton);
         BackButton = view.findViewById(R.id.BackButton);
+        RecommendedButton = view.findViewById(R.id.RecommendedButton);
+        CategorySpinner = view.findViewById(R.id.CategorySpinner);
+
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(requireContext(),
+                R.array.categories, android.R.layout.simple_spinner_item);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        CategorySpinner.setAdapter(adapter);
 
         IncreaseButton.setOnClickListener(v -> {
             int count = getSafeCount();
@@ -75,9 +98,12 @@ public class AddItemFragment extends Fragment {
 
         BackButton.setOnClickListener(v -> NavHostFragment.findNavController(this).popBackStack());
 
+        RecommendedButton.setOnClickListener(v -> showRecommendedItemsDialog());
+
         SubmitButton.setOnClickListener(v -> {
             String itemName = ItemNameInput.getText().toString().trim();
             int finalCount = getSafeCount();
+            String category = CategorySpinner.getSelectedItem().toString();
 
             if (itemName.isEmpty()) {
                 ItemNameInput.setError("アイテム名を入力してください");
@@ -101,7 +127,7 @@ public class AddItemFragment extends Fragment {
                                     }
                                 }
                             }
-                            saveItemToFirestore(itemName, finalCount);
+                            saveItemToFirestore(itemName, finalCount, category);
                         }
                     })
                     .addOnFailureListener(e -> {
@@ -135,8 +161,56 @@ public class AddItemFragment extends Fragment {
         });
     }
 
-    private void saveItemToFirestore(String name, int count) {
-        Item newItem = new Item(name, count);
+    private void showRecommendedItemsDialog() {
+        String category = CategorySpinner.getSelectedItem().toString();
+        String[] items = RECOMMENDED_ITEMS.get(category);
+        if (items == null) {
+            Toast.makeText(getContext(), "このカテゴリーにはおすすめがありません", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        boolean[] checkedItems = new boolean[items.length];
+        List<String> selectedItems = new ArrayList<>();
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle(category + "のおすすめアイテム")
+                .setMultiChoiceItems(items, checkedItems, (dialog, which, isChecked) -> {
+                    if (isChecked) {
+                        selectedItems.add(items[which]);
+                    } else {
+                        selectedItems.remove(items[which]);
+                    }
+                })
+                .setPositiveButton("追加", (dialog, which) -> {
+                    if (!selectedItems.isEmpty()) {
+                        saveMultipleItemsToFirestore(selectedItems, category);
+                    }
+                })
+                .setNegativeButton("キャンセル", null)
+                .show();
+    }
+
+    private void saveMultipleItemsToFirestore(List<String> itemNames, String category) {
+        Object[] newItems = new Object[itemNames.size()];
+        for (int i = 0; i < itemNames.size(); i++) {
+            newItems[i] = new Item(itemNames.get(i), 1, category);
+        }
+
+        db.collection("shelters")
+                .document(resevedPlaceID)
+                .update("items", FieldValue.arrayUnion(newItems))
+                .addOnSuccessListener(aVoid -> {
+                    Toast.makeText(getContext(), itemNames.size() + "個のアイテムを追加しました", Toast.LENGTH_SHORT).show();
+                    NavHostFragment.findNavController(this).popBackStack();
+                })
+                .addOnFailureListener(e -> {
+                    Log.e("AddItemFragment", "一括保存失敗", e);
+                    Toast.makeText(getContext(), "保存に失敗しました", Toast.LENGTH_SHORT).show();
+                });
+    }
+
+    private void saveItemToFirestore(String name, int count, String category) {
+        Item newItem = new Item(name, count, category);
         db.collection("shelters")
                 .document(resevedPlaceID)
                 .update("items", FieldValue.arrayUnion(newItem))

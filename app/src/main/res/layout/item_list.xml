@@ -17,15 +17,29 @@
         android:orientation="horizontal"
         android:padding="20dp">
 
-        <TextView
-            android:id="@+id/itemName"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="アイテム名"
-            android:textSize="24sp"
-            android:textColor="@color/text_dark"
-            android:textStyle="bold" />
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/itemCategoryLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="カテゴリー"
+                android:textSize="16sp"
+                android:textColor="@color/gray_button" />
+
+            <TextView
+                android:id="@+id/itemName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="アイテム名"
+                android:textSize="24sp"
+                android:textColor="@color/text_dark"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="wrap_content"
